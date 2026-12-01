@@ -4,7 +4,7 @@
 **Platform:** Jetstream2 Ubuntu 24.04 VM (m3.small) with Docker
 **Author:** Jyothi Swaroop Malladi
 
-A reproducible, rule-based pipeline that assesses one month of City of Chicago traffic
+A reproducible, rule-based pipeline that assesses one year (2024) of City of Chicago traffic
 crash records across five quality dimensions (completeness, validity, consistency,
 uniqueness, referential integrity). It cleans or quarantines failing rows according to a
 documented plan (`config/cleaning-plan.json`) and logs every change, so each cleaned value
@@ -20,7 +20,7 @@ can be traced back to its raw source line.
 
 * Source: City of Chicago Data Portal, https://data.cityofchicago.org (Chicago Police Department crash reports).
 * Terms: public data published under the City of Chicago Data Portal Terms of Use. No separate open license is stated.
-* Sampling: a study window set in `config/cleaning-plan.json` (default January 2024; widen it by changing `end`), filtered on `crash_date`.
+* Sampling: a study window set in `config/cleaning-plan.json` (calendar year 2024: `start` 2024-01-01, `end` 2025-01-01 exclusive), filtered on `crash_date`.
 * Data minimisation: only the columns needed for the quality rules are downloaded (see `DATASETS` in
   `src/quality.py`). Personal attributes such as sex, home city/ZIP, licence data and BAC results are
   **not** downloaded.
@@ -41,7 +41,8 @@ output/                     assessments, cleaning log, verification, report, fig
 ## Setup (Jetstream2 web desktop terminal)
 
 ```bash
-cd ~/chicago-crash-quality
+git clone https://github.com/SwaroopMJ07/chicago-crash-quality.git
+cd chicago-crash-quality
 df -h /                      # need about 3 GB free
 bash scripts/start.sh        # builds the pinned Docker image, prints tool versions
 ```
@@ -49,7 +50,7 @@ bash scripts/start.sh        # builds the pinned Docker image, prints tool versi
 ## Run
 
 ```bash
-bash scripts/download.sh     # the only networked step (default year from the config)
+bash scripts/download.sh     # the only networked step (study window from the config)
 bash scripts/assess.sh       # BEFORE: output/before-summary.txt, before-issues.csv
 bash scripts/clean.sh        # data/clean, data/quarantine, output/cleaning-log.csv
 bash scripts/verify.sh       # AFTER + 12 invariant checks -> output/verification.txt
@@ -71,7 +72,7 @@ landing/Traffic_Crashes_-_People.csv
 ```
 
 The import reads the files in 200,000-row chunks (safe on an m3.small), converts the export's
-`MM/DD/YYYY hh:mm:ss AM` dates to ISO 8601, keeps only the study year and the needed columns, and
+`MM/DD/YYYY hh:mm:ss AM` dates to ISO 8601, keeps only the study window and the needed columns, and
 records the original file's size, row count and SHA-256 in `data/raw/manifest.json`. The export
 files themselves are never modified.
 
@@ -101,6 +102,6 @@ Then shelve or stop the instance in Exosphere.
 
 ## Changing the plan
 
-Edit `config/cleaning-plan.json` (e.g. `year`, `allowed_speed_limits`, `age_max`), then rerun
+Edit `config/cleaning-plan.json` (e.g. `study_window`, `allowed_speed_limits`, `age_max`), then rerun
 `assess`, `clean`, `verify` and `report`. To change the window, delete `data/raw` (run
 `chmod -R u+w data/raw` first) and rerun `download.sh`.
