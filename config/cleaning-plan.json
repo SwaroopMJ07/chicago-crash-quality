@@ -1,0 +1,129 @@
+{
+  "study_window": {
+    "start": "2024-01-01",
+    "end": "2025-01-01",
+    "_note": "end is exclusive"
+  },
+  "chicago_bbox": {
+    "lat_min": 41.6,
+    "lat_max": 42.05,
+    "lon_min": -87.95,
+    "lon_max": -87.5
+  },
+  "allowed_speed_limits": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70
+  ],
+  "vehicle_year_min": 1900,
+  "age_min": 0,
+  "age_max": 110,
+  "occupant_cnt_max": 60,
+  "disguised_missing_tokens": [
+    "UNKNOWN",
+    "UNKNOWN/NA",
+    "UNABLE TO DETERMINE"
+  ],
+  "disguised_missing_columns": {
+    "crashes": [
+      "weather_condition",
+      "lighting_condition",
+      "prim_contributory_cause",
+      "traffic_control_device"
+    ],
+    "vehicles": [
+      "vehicle_type",
+      "maneuver"
+    ],
+    "people": [
+      "injury_classification"
+    ]
+  },
+  "categorical_columns": {
+    "crashes": [
+      "weather_condition",
+      "lighting_condition",
+      "first_crash_type",
+      "prim_contributory_cause",
+      "traffic_control_device",
+      "crash_type",
+      "damage",
+      "most_severe_injury",
+      "report_type",
+      "street_direction",
+      "street_name"
+    ],
+    "vehicles": [
+      "unit_type",
+      "vehicle_type",
+      "maneuver"
+    ],
+    "people": [
+      "person_type",
+      "injury_classification"
+    ]
+  },
+  "actions": {
+    "missing_identity": "quarantine",
+    "missing_or_invalid_crash_date": "quarantine",
+    "date_outside_study_window": "quarantine",
+    "duplicate_id": "keep_most_complete",
+    "noncanonical_text": "trim_and_uppercase",
+    "invalid_coordinates": "set_missing",
+    "invalid_speed_limit": "set_missing",
+    "invalid_num_units": "set_missing",
+    "invalid_vehicle_year": "set_missing",
+    "invalid_occupant_cnt": "set_missing",
+    "invalid_age": "set_missing",
+    "derived_time_mismatch": "recompute_from_crash_date",
+    "injury_sum_mismatch": "flag",
+    "severity_conflict": "flag",
+    "notified_before_crash": "flag",
+    "num_units_vs_vehicle_rows": "flag",
+    "person_vehicle_link_missing": "flag",
+    "orphan_child_record": "quarantine",
+    "children_of_quarantined_crash": "quarantine",
+    "disguised_missing": "report_only",
+    "noncanonical_number": "convert_to_integer_text",
+    "late_notification": "report_only",
+    "driver_underage": "flag"
+  },
+  "driver_min_age": 15,
+  "late_notification_days": 30,
+  "numeric_columns": {
+    "crashes": [
+      "posted_speed_limit",
+      "num_units",
+      "injuries_total",
+      "injuries_fatal",
+      "injuries_incapacitating",
+      "injuries_non_incapacitating",
+      "injuries_reported_not_evident",
+      "crash_hour",
+      "crash_day_of_week",
+      "crash_month",
+      "street_no"
+    ],
+    "vehicles": [
+      "unit_no",
+      "vehicle_id",
+      "vehicle_year",
+      "occupant_cnt"
+    ],
+    "people": [
+      "age",
+      "vehicle_id"
+    ]
+  }
+}
